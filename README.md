@@ -94,10 +94,48 @@ Configure your database and environment variables using `.env.example`.
 ```bash
 cd mcp-server
 npm install
-npm run dev:http
+```
+
+Configure environment variables using `.env.example`.
+
+**Option 1: Streamable HTTP Transport (For React MCP Client)**
+
+Starts the MCP server over HTTP.
+
+```bash
+npm run dev
 ```
 
 MCP endpoint: `http://localhost:3001/mcp`
+
+Health check: `http://localhost:3001/health`
+
+**Option 2: STDIO Transport (For Local MCP Communication)**
+
+```bash
+npm run dev:stdio
+```
+
+This starts the MCP server using standard input/output for local process-based communication.
+
+**Build and Production Commands**
+
+```bash
+npm run build
+npm start        # HTTP server
+npm run start:stdio  # STDIO server
+```
+
+**Test with MCP Inspector**
+
+To inspect and test the HTTP MCP server, open another terminal and run:
+
+```bash
+npx @modelcontextprotocol/inspector --transport http --server-url http://localhost:3001/mcp
+```
+
+MCP Inspector allows you to connect to the server, discover registered tools, provide inputs and test tool execution.
+
 
 ### 4. Start Frontend
 
